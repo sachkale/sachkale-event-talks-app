@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Talks Day</title>
+    <style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+header {
+    background-color: #333;
+    color: #fff;
+    padding: 1rem 0;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+main {
+    padding: 20px;
+    max-width: 900px;
+    margin: 20px auto;
+    background-color: #fff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+}
+
+.search-container {
+    margin-bottom: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+.search-container input[type="text"] {
+    flex-grow: 1;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.search-container button {
+    padding: 10px 15px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.search-container button:hover {
+    background-color: #0056b3;
+}
+
+.talk-card {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    padding: 15px;
+    display: flex;
+    align-items: flex-start;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.talk-time {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #007bff;
+    min-width: 100px;
+    flex-shrink: 0;
+    margin-right: 15px;
+    padding-top: 5px;
+}
+
+.talk-details {
+    flex-grow: 1;
+}
+
+.talk-title {
+    font-size: 1.5rem;
+    margin-top: 0;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.talk-speakers {
+    font-style: italic;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.talk-description {
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.talk-categories span {
+    display: inline-block;
+    background-color: #e9ecef;
+    color: #007bff;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    margin-right: 5px;
+    margin-bottom: 5px;
+}
+
+.talk-break {
+    background-color: #e2f0ff;
+    border-color: #a0d8ff;
+}
+
+.talk-break .talk-time,
+.talk-break .talk-title {
+    color: #0056b3;
+}
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Tech Talks Day Schedule</h1>
+    </header>
+    <main>
+        <div class="search-container">
+            <input type="text" id="categorySearch" placeholder="Search by category...">
+            <button id="clearSearch">Clear Search</button>
+        </div>
+        <div id="schedule" class="schedule-container">
+            <!-- Schedule will be loaded here by JavaScript -->
+        </div>
+    </main>
+    <footer>
+        <p>&copy; 2026 Tech Talks Day</p>
+    </footer>
+
+    <script>
+document.addEventListener('DOMContentLoaded', () => {
+    const talksData = [
+        {
+            "time": "10:00 AM",
+            "title": "Opening Keynote: The Future of AI",
+            "speakers": ["Dr. Anya Sharma"],
+            "category": ["AI", "Keynote"],
+            "duration": "1 hour",
+            "description": "An insightful look into the advancements and ethical considerations of artificial intelligence."
+        },
+        {
+            "time": "11:10 AM",
+            "title": "WebAssembly Beyond the Browser",
+            "speakers": ["Ben Carter", "Dr. Lena Petrova"],
+            "category": ["Web Development", "Performance"],
+            "duration": "1 hour",
+            "description": "Exploring new use cases for WebAssembly in serverless, edge computing, and desktop applications."
+        },
+        {
+            "time": "12:20 PM",
+            "title": "Secure Coding Practices in Node.js",
+            "speakers": ["Chloe Davis"],
+            "category": ["Security", "Node.js", "Backend"],
+            "duration": "1 hour",
+            "description": "Best practices and common pitfalls to avoid when developing secure Node.js applications."
+        },
+        {
+            "time": "01:20 PM",
+            "title": "Lunch Break",
+            "speakers": [],
+            "category": ["Break"],
+            "duration": "1 hour",
+            "description": "Enjoy a delicious lunch and network with fellow attendees!"
+        },
+        {
+            "time": "02:20 PM",
+            "title": "Introduction to Quantum Computing",
+            "speakers": ["Dr. David Chen"],
+            "category": ["Quantum Computing", "Emerging Tech"],
+            "duration": "1 hour",
+            "description": "A beginner-friendly overview of quantum mechanics and its applications in computing."
+        },
+        {
+            "time": "03:30 PM",
+            "title": "Modern Frontend Tooling with Vite",
+            "speakers": ["Emily White"],
+            "category": ["Frontend", "Tooling", "Web Development"],
+            "duration": "1 hour",
+            "description": "Boost your development workflow with Vite: faster build times, hot module replacement, and more."
+        },
+        {
+            "time": "04:40 PM",
+            "title": "Data Visualization with D3.js",
+            "speakers": ["Frank Green", "Grace Hall"],
+            "category": ["Data Science", "Frontend", "Visualization"],
+            "duration": "1 hour",
+            "description": "Mastering the art of creating interactive and stunning data visualizations with D3.js."
+        }
+    ];
+
+    const scheduleContainer = document.getElementById('schedule');
+    const categorySearchInput = document.getElementById('categorySearch');
+    const clearSearchButton = document.getElementById('clearSearch');
+
+    function renderSchedule(filterCategory = '') {
+        scheduleContainer.innerHTML = ''; // Clear current schedule
+
+        const filteredTalks = talksData.filter(talk => {
+            if (!filterCategory) return true; // Show all if no filter
+            return talk.category.some(cat => cat.toLowerCase().includes(filterCategory.toLowerCase()));
+        });
+
+        if (filteredTalks.length === 0) {
+            scheduleContainer.innerHTML = '<p>No talks found for this category.</p>';
+            return;
+        }
+
+        filteredTalks.forEach(talk => {
+            const talkCard = document.createElement('div');
+            talkCard.classList.add('talk-card');
+            if (talk.category.includes('Break')) {
+                talkCard.classList.add('talk-break');
+            }
+
+            talkCard.innerHTML = `
+                <div class="talk-time">${talk.time}</div>
+                <div class="talk-details">
+                    <h2 class="talk-title">${talk.title}</h2>
+                    ${talk.speakers.length > 0 ? `<p class="talk-speakers">Speakers: ${talk.speakers.join(', ')}</p>` : ''}
+                    <p class="talk-description">${talk.description}</p>
+                    <div class="talk-categories">
+                        ${talk.category.map(cat => `<span>${cat}</span>`).join('')}
+                    </div>
+                </div>
+            `;
+            scheduleContainer.appendChild(talkCard);
+        });
+    }
+
+    // Initial render
+    renderSchedule();
+
+    // Event listener for search input
+    categorySearchInput.addEventListener('input', (event) => {
+        renderSchedule(event.target.value);
+    });
+
+    // Event listener for clear search button
+    clearSearchButton.addEventListener('click', () => {
+        categorySearchInput.value = '';
+        renderSchedule();
+    });
+});
+    </script>
+</body>
+</html>
